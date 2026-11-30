@@ -26,8 +26,13 @@ end
 Extract the underlying array from an `Image` or `MaskMulti`,
 removing any offset axes.
 """
-function unwrap_data(wrap)
+function unwrap_data(wrap::Image)
     return OffsetArrays.no_offset_view(wrap.data)
+end
+
+function unwrap_data(wrap::MaskMulti)
+    unwrap = OffsetArrays.no_offset_view(wrap.data)
+    return unwrap .-= 1
 end
 
 # ---------- apply_data_augmentation ----------
